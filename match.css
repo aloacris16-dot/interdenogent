@@ -240,6 +240,109 @@
   color: var(--gold);
 }
 
+.match-lineup {
+  margin: 48px 0;
+}
+
+.lineup-heading {
+  margin-bottom: 20px;
+}
+
+.lineup-heading .match-section-label {
+  margin-bottom: 8px;
+}
+
+.lineup-heading h2 {
+  margin-bottom: 0;
+}
+
+.lineup-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lineup-card {
+  display: grid;
+  min-height: 74px;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #e1dfd7;
+  border-radius: 8px;
+  background: var(--white);
+  color: #203b58;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.lineup-position {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: #eaf1f8;
+  color: #355b80;
+  font-size: 10px;
+  font-weight: 850;
+}
+
+.lineup-card--player-of-match {
+  border-color: rgba(214, 174, 95, 0.7);
+  background: linear-gradient(120deg, #fffaf0, #f3e7c7);
+}
+
+.lineup-card--player-of-match .lineup-position {
+  background: var(--navy);
+  color: var(--gold);
+}
+
+.lineup-card--player-of-match small {
+  grid-column: 2;
+  margin-top: -12px;
+  color: #79550e;
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.substitutes-title {
+  margin: 28px 0 12px;
+  color: var(--navy);
+  font-size: 18px;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+}
+
+.substitutes-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.substitutes-list li {
+  padding: 9px 12px;
+  border: 1px solid #dce5ee;
+  border-radius: 99px;
+  background: var(--white);
+  color: #49627c;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.match-forza p {
+  margin: 0;
+  color: #c1ccda;
+  font-size: 11px;
+}
+
 @media (max-width: 600px) {
   .match-hero {
     padding: 25px 0 44px;
@@ -304,5 +407,23 @@
 
   .match-forza strong {
     font-size: clamp(30px, 9vw, 42px);
+  }
+
+  .lineup-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .lineup-card {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 8px;
+    padding: 9px;
+    font-size: 11px;
+  }
+
+  .lineup-position {
+    width: 34px;
+    height: 34px;
+    font-size: 9px;
   }
 }

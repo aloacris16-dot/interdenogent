@@ -100,20 +100,21 @@
       <section class="club-intro section-padding" id="club">
         <div class="container intro-grid">
           <div>
-            <p class="eyebrow eyebrow-dark">Le club</p>
-            <h2>Le football,<br /><span>ensemble.</span></h2>
+            <p class="eyebrow eyebrow-dark">Notre club</p>
+            <h2>Une ville,<br /><span>une équipe.</span></h2>
           </div>
           <div class="intro-copy">
             <p>
-              L'Inter Nogent évolue en championnat Excellence Seniors de la CFL
-              (Commission Football Loisir). Cette page rassemble les informations
-              essentielles du club, au même endroit.
+              Fondé en 2026, l'Inter Nogent représente Nogent-sur-Marne en
+              championnat Excellence Seniors de la CFL. Cette équipe à fort
+              potentiel est suivie à Nogent, à Paris, dans le sud de la France,
+              aux États-Unis et partout ailleurs !
             </p>
             <a class="underlined-link" href="#contact">Prendre contact <span aria-hidden="true">→</span></a>
           </div>
           <div class="club-facts">
             <div class="fact">
-              <span class="fact-number">01</span>
+              <span class="fact-number">2026</span>
               <span class="fact-label">Club<br />Inter Nogent</span>
             </div>
             <div class="fact">
@@ -193,35 +194,27 @@
             <div class="detailed-heading">
               <div>
                 <p class="eyebrow eyebrow-dark">Statistiques des équipes</p>
-                <h3 id="detailed-standings-title">Classement détaillés</h3>
-              </div>
-              <div class="sort-controls" role="group" aria-label="Trier le classement détaillé">
-                <button class="sort-button" type="button" data-sort="bp" aria-pressed="true">
-                  <span>Buts pour</span>
-                  <small>BP · plus marqués en premier</small>
-                </button>
-                <button class="sort-button" type="button" data-sort="bc" aria-pressed="false">
-                  <span>Buts contre</span>
-                  <small>BC · moins encaissés en premier</small>
-                </button>
+                <h3 id="detailed-standings-title">Buts par match</h3>
               </div>
             </div>
-            <p class="sort-status" id="sort-status" aria-live="polite">
-              Tri par buts marqués, du plus grand au plus petit.
+            <p class="sort-status">
+              Moyenne de buts inscrits et encaissés par match, calculée à partir
+              des matchs joués (BP ÷ J et BC ÷ J).
             </p>
             <div class="table-wrap">
-              <div class="table-scroll" role="region" aria-label="Classement détaillé triable" tabindex="0">
-                <table class="detailed-table" aria-describedby="sort-status">
+              <div class="table-scroll" role="region" aria-label="Statistiques de buts par match" tabindex="0">
+                <table class="detailed-table statistics-table">
                   <thead>
                     <tr>
                       <th scope="col">#</th>
                       <th scope="col">Club</th>
-                      <th scope="col">BP</th>
-                      <th scope="col">BC</th>
+                      <th scope="col">J</th>
+                      <th scope="col">BP / match</th>
+                      <th scope="col">BC / match</th>
                     </tr>
                   </thead>
-                  <tbody id="detailed-standings-body">
-                    <tr><td colspan="4">Active le classement détaillé dans un navigateur compatible JavaScript.</td></tr>
+                  <tbody id="statistics-body">
+                    <tr><td colspan="5">Active les statistiques dans un navigateur compatible JavaScript.</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -238,8 +231,9 @@
               <p class="eyebrow eyebrow-dark">À vos agendas</p>
               <h2>Le calendrier<span class="heading-period">.</span></h2>
             </div>
-            <span class="section-tag section-tag-light">Fin novembre · décembre 2026</span>
+            <span class="section-tag section-tag-light">Saison 2026–2027</span>
           </div>
+          <p class="calendar-notice">Calendrier des matchs · Sous réserve de modification</p>
           <div class="calendar-list">
             <a
               class="calendar-event calendar-event--result"
@@ -262,62 +256,196 @@
               </div>
               <span class="event-badge event-badge--result">Détail <span aria-hidden="true">↗</span></span>
             </a>
-            <article class="calendar-event calendar-event--training">
-              <time class="event-date" datetime="2026-11-26T18:00">
-                <span class="event-weekday">Jeudi</span>
-                <strong>26</strong>
-                <span class="event-month">Nov. 2026</span>
-              </time>
-              <div class="event-info">
-                <span class="event-label">Entraînement</span>
-                <h3>Entraînement au Tremblay</h3>
-                <p>Rendez-vous au terrain.</p>
-              </div>
-              <time class="event-badge" datetime="18:00">18 h 00</time>
-            </article>
-            <article class="calendar-event calendar-event--next">
-              <time class="event-date" datetime="2026-11-29T08:00">
+            <a
+              class="calendar-event calendar-event--result"
+              href="match-2r-details.html"
+              aria-label="Détails du match du 29 novembre 2026 : 2R FC 5, Inter Nogent 0"
+            >
+              <time class="event-date" datetime="2026-11-29">
                 <span class="event-weekday">Dimanche</span>
                 <strong>29</strong>
                 <span class="event-month">Nov. 2026</span>
               </time>
               <div class="event-info">
-                <span class="event-label">Match · championnat</span>
+                <span class="event-label">Résultat · championnat</span>
                 <h3>
-                  <span>Inter Nogent</span>
-                  <strong class="event-versus">VS</strong>
                   <span>2R FC</span>
+                  <strong class="event-score">5–0</strong>
+                  <span>Inter Nogent</span>
                 </h3>
-                <p>Stade Max Rousié · Dimanche à 8 h 00.</p>
+                <p>Une belle première mi-temps et de belles choses montrées par l'équipe.</p>
               </div>
-              <time class="event-badge event-badge--next" datetime="08:00">À 8 h 00</time>
-            </article>
-            <article class="calendar-event calendar-event--training">
-              <time class="event-date" datetime="2026-12-03T18:00">
-                <span class="event-weekday">Jeudi</span>
-                <strong>03</strong>
+              <span class="event-badge event-badge--result">Détails <span aria-hidden="true">↗</span></span>
+            </a>
+            <article class="calendar-event">
+              <time class="event-date" datetime="2026-12-06">
+                <span class="event-weekday">Dimanche</span>
+                <strong>06</strong>
                 <span class="event-month">Déc. 2026</span>
               </time>
               <div class="event-info">
-                <span class="event-label">Entraînement</span>
-                <h3>Entraînement au Tremblay</h3>
-                <p>Rendez-vous au terrain.</p>
+                <span class="event-label">Match · championnat</span>
+                <h3><span>Nogent</span><strong class="event-versus">VS</strong><span>Association Latine A</span></h3>
               </div>
-              <time class="event-badge" datetime="18:00">18 h 00</time>
+              <span class="event-badge">À venir</span>
             </article>
-            <article class="calendar-event calendar-event--training">
-              <time class="event-date" datetime="2026-12-10T18:00">
-                <span class="event-weekday">Jeudi</span>
-                <strong>10</strong>
+            <article class="calendar-event">
+              <time class="event-date" datetime="2026-12-13">
+                <span class="event-weekday">Dimanche</span>
+                <strong>13</strong>
                 <span class="event-month">Déc. 2026</span>
               </time>
               <div class="event-info">
-                <span class="event-label">Entraînement</span>
-                <h3>Entraînement au Tremblay</h3>
-                <p>Rendez-vous au terrain.</p>
+                <span class="event-label">Match · championnat</span>
+                <h3><span>United FC A</span><strong class="event-versus">VS</strong><span>Nogent</span></h3>
               </div>
-              <time class="event-badge" datetime="18:00">18 h 00</time>
+              <span class="event-badge">À venir</span>
             </article>
+            <article class="calendar-event">
+              <time class="event-date" datetime="2026-12-20">
+                <span class="event-weekday">Dimanche</span>
+                <strong>20</strong>
+                <span class="event-month">Déc. 2026</span>
+              </time>
+              <div class="event-info">
+                <span class="event-label">Match · championnat</span>
+                <h3><span>Nogent</span><strong class="event-versus">VS</strong><span>Royal</span></h3>
+              </div>
+              <span class="event-badge">À venir</span>
+            </article>
+            <article class="calendar-event">
+              <time class="event-date" datetime="2027-01-24">
+                <span class="event-weekday">Dimanche</span>
+                <strong>24</strong>
+                <span class="event-month">Janv. 2027</span>
+              </time>
+              <div class="event-info">
+                <span class="event-label">Match · championnat</span>
+                <h3><span>Nogent</span><strong class="event-versus">VS</strong><span>Newteam</span></h3>
+              </div>
+              <span class="event-badge">À venir</span>
+            </article>
+            <article class="calendar-event">
+              <time class="event-date" datetime="2027-01-31">
+                <span class="event-weekday">Dimanche</span>
+                <strong>31</strong>
+                <span class="event-month">Janv. 2027</span>
+              </time>
+              <div class="event-info">
+                <span class="event-label">Match · championnat</span>
+                <h3><span>2R FC</span><strong class="event-versus">VS</strong><span>Nogent</span></h3>
+              </div>
+              <span class="event-badge">À venir</span>
+            </article>
+            <article class="calendar-event">
+              <time class="event-date" datetime="2027-02-21">
+                <span class="event-weekday">Dimanche</span>
+                <strong>21</strong>
+                <span class="event-month">Févr. 2027</span>
+              </time>
+              <div class="event-info">
+                <span class="event-label">Match · championnat</span>
+                <h3><span>Nogent</span><strong class="event-versus">VS</strong><span>Egyptos B</span></h3>
+              </div>
+              <span class="event-badge">À venir</span>
+            </article>
+            <article class="calendar-event">
+              <time class="event-date" datetime="2027-02-28">
+                <span class="event-weekday">Dimanche</span>
+                <strong>28</strong>
+                <span class="event-month">Févr. 2027</span>
+              </time>
+              <div class="event-info">
+                <span class="event-label">Match · championnat</span>
+                <h3><span>Nogent</span><strong class="event-versus">VS</strong><span>Raven FC</span></h3>
+              </div>
+              <span class="event-badge">À venir</span>
+            </article>
+            <article class="calendar-event">
+              <time class="event-date" datetime="2027-03-07">
+                <span class="event-weekday">Dimanche</span>
+                <strong>07</strong>
+                <span class="event-month">Mars 2027</span>
+              </time>
+              <div class="event-info">
+                <span class="event-label">Match · championnat</span>
+                <h3><span>Nogent</span><strong class="event-versus">VS</strong><span>Association Latine B</span></h3>
+              </div>
+              <span class="event-badge">À venir</span>
+            </article>
+            <article class="calendar-event">
+              <time class="event-date" datetime="2027-03-14">
+                <span class="event-weekday">Dimanche</span>
+                <strong>14</strong>
+                <span class="event-month">Mars 2027</span>
+              </time>
+              <div class="event-info">
+                <span class="event-label">Match · championnat</span>
+                <h3><span>Dnister FC</span><strong class="event-versus">VS</strong><span>Nogent</span></h3>
+              </div>
+              <span class="event-badge">À venir</span>
+            </article>
+            <article class="calendar-event">
+              <time class="event-date" datetime="2027-03-21">
+                <span class="event-weekday">Dimanche</span>
+                <strong>21</strong>
+                <span class="event-month">Mars 2027</span>
+              </time>
+              <div class="event-info">
+                <span class="event-label">Match · championnat</span>
+                <h3><span>Nogent</span><strong class="event-versus">VS</strong><span>Halcones FC</span></h3>
+              </div>
+              <span class="event-badge">À venir</span>
+            </article>
+            <article class="calendar-event">
+              <time class="event-date" datetime="2027-03-28">
+                <span class="event-weekday">Dimanche</span>
+                <strong>28</strong>
+                <span class="event-month">Mars 2027</span>
+              </time>
+              <div class="event-info">
+                <span class="event-label">Match · championnat</span>
+                <h3><span>FC Raven</span><strong class="event-versus">VS</strong><span>Nogent</span></h3>
+              </div>
+              <span class="event-badge">À venir</span>
+            </article>
+            <article class="calendar-event">
+              <time class="event-date" datetime="2027-04-18">
+                <span class="event-weekday">Dimanche</span>
+                <strong>18</strong>
+                <span class="event-month">Avr. 2027</span>
+              </time>
+              <div class="event-info">
+                <span class="event-label">Match · championnat</span>
+                <h3><span>Nogent</span><strong class="event-versus">VS</strong><span>United FC</span></h3>
+              </div>
+              <span class="event-badge">À venir</span>
+            </article>
+            <article class="calendar-event">
+              <time class="event-date" datetime="2027-04-24">
+                <span class="event-weekday">Samedi</span>
+                <strong>24</strong>
+                <span class="event-month">Avr. 2027</span>
+              </time>
+              <div class="event-info">
+                <span class="event-label">Match · championnat</span>
+                <h3><span>Royal</span><strong class="event-versus">VS</strong><span>Nogent</span></h3>
+              </div>
+              <span class="event-badge">À venir</span>
+            </article>
+            <article class="calendar-event">
+              <time class="event-date" datetime="2027-05-16">
+                <span class="event-weekday">Dimanche</span>
+                <strong>16</strong>
+                <span class="event-month">Mai 2027</span>
+              </time>
+              <div class="event-info">
+                <span class="event-label">Match · championnat</span>
+                <h3><span>Association Latine A</span><strong class="event-versus">VS</strong><span>Nogent</span></h3>
+              </div>
+              <span class="event-badge">À venir</span>
+            </article>
+            <div class="season-end" role="note">Fin de saison</div>
           </div>
         </div>
       </section>

@@ -925,8 +925,26 @@ td {
 .detailed-table th:nth-child(3),
 .detailed-table td:nth-child(3),
 .detailed-table th:nth-child(4),
-.detailed-table td:nth-child(4) {
+.detailed-table td:nth-child(4),
+.detailed-table th:nth-child(5),
+.detailed-table td:nth-child(5) {
   width: 19%;
+}
+
+.statistics-table {
+  min-width: 700px;
+}
+
+.statistics-table th:nth-child(2),
+.statistics-table td:nth-child(2) {
+  width: 34%;
+}
+
+.calendar-notice {
+  margin: -20px 0 20px;
+  color: #68748a;
+  font-size: 11px;
+  font-weight: 750;
 }
 
 .calendar {
@@ -941,6 +959,19 @@ td {
 .calendar-list {
   display: grid;
   gap: 10px;
+}
+
+.season-end {
+  padding: 18px;
+  border: 1px solid rgba(214, 174, 95, 0.55);
+  border-radius: 10px;
+  background: linear-gradient(105deg, #112640, #07172d);
+  color: var(--cream);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
 }
 
 .calendar-event {

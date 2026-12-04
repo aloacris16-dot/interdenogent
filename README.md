@@ -12,10 +12,10 @@ Aucune compilation ni dépendance n'est nécessaire.
 ## Contenu
 
 - Présentation du club
-- Effectif avec filtres par poste, liens sociaux et fiche détaillée de Sarfati
+- Équipe avec filtres par poste, staff, liens sociaux et fiche détaillée de Sarfati
 - Classement des 11 équipes, avec le barème de points CFL
-- Classement détaillé triable par buts marqués ou encaissés
-- Calendrier des entraînements et dernier résultat
+- Statistiques de buts inscrits et encaissés par match pour chaque équipe
+- Calendrier des rencontres de la saison et comptes rendus de match
 - Page dédiée au premier match officiel de l'Inter Nogent
 - Liens Instagram du club et des équipes fournies
 - Mise en page adaptée aux mobiles et aux ordinateurs

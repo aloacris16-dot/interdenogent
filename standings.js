@@ -1,16 +1,14 @@
 const standingsTable = document.querySelector(".standings-table");
-const detailedBody = document.querySelector("#detailed-standings-body");
-const sortStatus = document.querySelector("#sort-status");
-const sortButtons = [...document.querySelectorAll(".sort-button")];
+const statisticsBody = document.querySelector("#statistics-body");
 
-if (!standingsTable || !detailedBody || !sortStatus || sortButtons.length !== 2) {
-  throw new Error("Le classement détaillé ne trouve pas les éléments HTML requis.");
+if (!standingsTable || !statisticsBody) {
+  throw new Error("Les statistiques ne trouvent pas les éléments HTML requis.");
 }
 
 const sourceRows = [...standingsTable.querySelectorAll("tbody tr")];
 
 if (sourceRows.length === 0) {
-  throw new Error("Le classement détaillé ne contient aucune équipe à trier.");
+  throw new Error("Le classement ne contient aucune équipe à traiter.");
 }
 
 const readNumber = (cell, teamName, columnName) => {
@@ -26,71 +24,62 @@ const readNumber = (cell, teamName, columnName) => {
 const teams = sourceRows.map((row) => {
   const cells = [...row.cells];
   const teamName = cells[1]?.querySelector(".team-name");
+  const name = teamName?.textContent.trim();
 
-  if (cells.length !== 11 || !teamName) {
+  if (cells.length !== 11 || !name) {
     throw new Error("Une ligne du classement principal est incomplète.");
   }
 
   return {
-    name: teamName.textContent.trim(),
+    name,
     clubCell: cells[1],
-    points: readNumber(cells[2], teamName.textContent.trim(), "points"),
-    bp: readNumber(cells[8], teamName.textContent.trim(), "buts pour"),
-    bc: readNumber(cells[9], teamName.textContent.trim(), "buts contre"),
-    position: readNumber(cells[0], teamName.textContent.trim(), "position"),
+    position: readNumber(cells[0], name, "position"),
+    played: readNumber(cells[3], name, "matchs joués"),
+    goalsFor: readNumber(cells[8], name, "buts inscrits"),
+    goalsAgainst: readNumber(cells[9], name, "buts encaissés"),
     isInterNogent: row.classList.contains("club-inter-nogent"),
   };
 });
 
-const renderDetailedStandings = (sortKey) => {
-  const sortDirection = sortKey === "bp" ? -1 : 1;
-  const sortedTeams = [...teams].sort(
-    (first, second) =>
-      sortDirection * (first[sortKey] - second[sortKey]) ||
-      second.points - first.points ||
-      first.position - second.position,
-  );
-  const fragment = document.createDocumentFragment();
+const averageFormatter = new Intl.NumberFormat("fr-FR", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+const fragment = document.createDocumentFragment();
 
-  sortedTeams.forEach((team, index) => {
-    const row = document.createElement("tr");
-    const positionCell = document.createElement("td");
-    const bpCell = document.createElement("td");
-    const bcCell = document.createElement("td");
+teams.forEach((team) => {
+  const row = document.createElement("tr");
+  const positionCell = document.createElement("td");
+  const playedCell = document.createElement("td");
+  const goalsForAverageCell = document.createElement("td");
+  const goalsAgainstAverageCell = document.createElement("td");
 
-    row.classList.toggle("ranking-leading", index < 3);
-    row.classList.toggle("club-inter-nogent", team.isInterNogent);
+  row.classList.toggle("ranking-leading", team.position <= 3);
+  row.classList.toggle("club-inter-nogent", team.isInterNogent);
 
-    positionCell.className = "position-cell";
-    positionCell.textContent = String(index + 1);
-    bpCell.className = "metric-cell";
-    bpCell.textContent = String(team.bp);
-    bcCell.className = "metric-cell";
-    bcCell.textContent = String(team.bc);
+  positionCell.className = "position-cell";
+  positionCell.textContent = String(team.position);
+  playedCell.className = "metric-cell";
+  playedCell.textContent = String(team.played);
+  goalsForAverageCell.className = "metric-cell";
+  goalsAgainstAverageCell.className = "metric-cell";
 
-    row.append(positionCell, team.clubCell.cloneNode(true), bpCell, bcCell);
-    fragment.append(row);
-  });
-
-  detailedBody.replaceChildren(fragment);
-  sortButtons.forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.sort === sortKey));
-  });
-
-  sortStatus.textContent =
-    sortKey === "bp"
-      ? "Triés par buts marqués, du plus grand au plus petit."
-      : "Triés par buts encaissés, du plus petit au plus grand.";
-};
-
-sortButtons.forEach((button) => {
-  const { sort } = button.dataset;
-
-  if (sort !== "bp" && sort !== "bc") {
-    throw new Error("Critère de tri du classement détaillé inconnu.");
+  if (team.played === 0) {
+    goalsForAverageCell.textContent = "—";
+    goalsAgainstAverageCell.textContent = "—";
+  } else {
+    goalsForAverageCell.textContent = averageFormatter.format(team.goalsFor / team.played);
+    goalsAgainstAverageCell.textContent = averageFormatter.format(team.goalsAgainst / team.played);
   }
 
-  button.addEventListener("click", () => renderDetailedStandings(sort));
+  row.append(
+    positionCell,
+    team.clubCell.cloneNode(true),
+    playedCell,
+    goalsForAverageCell,
+    goalsAgainstAverageCell,
+  );
+  fragment.append(row);
 });
 
-renderDetailedStandings("bp");
+statisticsBody.replaceChildren(fragment);
