@@ -1530,6 +1530,55 @@ td {
     background: var(--white);
   }
 
+  .statistics-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .statistics-table th,
+  .statistics-table td {
+    padding-inline: 3px;
+    font-size: 8px;
+    white-space: normal;
+  }
+
+  .statistics-table th {
+    letter-spacing: 0.02em;
+  }
+
+  .table-scroll .statistics-table th:first-child,
+  .table-scroll .statistics-table td:first-child {
+    position: static;
+    width: 8%;
+    min-width: 0;
+    padding-left: 3px;
+  }
+
+  .table-scroll .statistics-table th:nth-child(2),
+  .table-scroll .statistics-table td:nth-child(2) {
+    position: static;
+    left: auto;
+    width: 33%;
+    min-width: 0;
+    box-shadow: none;
+  }
+
+  .table-scroll .statistics-table th:nth-child(3),
+  .table-scroll .statistics-table td:nth-child(3) {
+    width: 9%;
+  }
+
+  .table-scroll .statistics-table th:nth-child(n + 4),
+  .table-scroll .statistics-table td:nth-child(n + 4) {
+    width: 16.66%;
+  }
+
+  .statistics-table .team-name {
+    font-size: 9px;
+    overflow-wrap: anywhere;
+  }
+
   .standings-table tbody td:first-child,
   .standings-table tbody td:nth-child(2),
   .detailed-table tbody td:first-child,

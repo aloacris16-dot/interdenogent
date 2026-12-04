@@ -1,7 +1,20 @@
 .sarfati-hero {
+  padding: 22px 0 28px;
   background:
     radial-gradient(circle at 82% 25%, rgba(162, 30, 52, 0.28), transparent 30%),
     linear-gradient(135deg, var(--navy), #321b32 62%, #681629);
+}
+
+.sarfati-hero .players-back-link {
+  margin-bottom: 17px;
+}
+
+.sarfati-hero .eyebrow {
+  margin-bottom: 8px;
+}
+
+.sarfati-hero h1 {
+  margin-bottom: 8px;
 }
 
 .sarfati-hero .players-hero-content > p:not(.eyebrow) {
@@ -15,7 +28,7 @@
 }
 
 .sarfati-details {
-  padding: 58px 0 76px;
+  padding: 28px 0 42px;
   background:
     radial-gradient(circle at 10% 12%, rgba(162, 30, 52, 0.06), transparent 25%),
     var(--paper);
@@ -23,18 +36,19 @@
 
 .sarfati-details-grid {
   display: grid;
-  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 34px;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 24px;
 }
 
 .sarfati-card-art {
   position: relative;
   display: grid;
+  width: min(100%, 190px);
   min-width: 0;
-  min-height: 360px;
+  min-height: 0;
   margin: 0;
-  padding: 18px;
+  padding: 4px;
   place-items: center;
   overflow: hidden;
   border: 1px solid rgba(214, 174, 95, 0.42);
@@ -48,133 +62,67 @@
 .sarfati-card-art img {
   display: block;
   width: 100%;
-  max-width: 440px;
-  max-height: min(78vh, 820px);
+  max-width: none;
+  height: auto;
   object-fit: contain;
   filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.25));
 }
 
-.sarfati-card-art figcaption {
-  position: absolute;
-  right: 12px;
-  bottom: 11px;
-  left: 12px;
-  color: rgba(255, 252, 243, 0.78);
-  font-size: 9px;
-  font-weight: 750;
-  letter-spacing: 0.08em;
-  text-align: center;
-  text-transform: uppercase;
-}
-
 .sarfati-profile {
   display: grid;
-  gap: 20px;
+  width: min(100%, 560px);
+  gap: 12px;
 }
 
 .sarfati-panel {
-  padding: 24px;
+  padding: 16px;
   border: 1px solid #e4ddce;
   border-radius: 12px;
   background: rgba(255, 252, 243, 0.92);
   box-shadow: 0 12px 28px rgba(7, 23, 45, 0.07);
 }
 
-.sarfati-panel .eyebrow {
-  margin-bottom: 8px;
-}
-
 .sarfati-panel h2 {
-  margin: 0 0 18px;
+  margin: 0 0 12px;
   color: var(--navy);
-  font-size: 29px;
+  font-size: 23px;
   font-weight: 850;
   letter-spacing: -0.055em;
 }
 
-.sarfati-table-scroll {
-  overflow-x: auto;
+.sarfati-season-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.sarfati-season-stats div {
+  display: grid;
+  min-height: 66px;
+  min-width: 0;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 4px;
   border: 1px solid #e7e1d5;
   border-radius: 8px;
+  background: #fffdf8;
+  text-align: center;
 }
 
-.sarfati-table-scroll:focus-visible {
-  outline: 3px solid var(--burgundy);
-  outline-offset: 3px;
-}
-
-.sarfati-stats-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-}
-
-.sarfati-stats-table th,
-.sarfati-stats-table td {
-  padding: 11px 12px;
-  border-bottom: 1px solid #ece6db;
-}
-
-.sarfati-stats-table thead {
-  background: #f3eddf;
-  color: #53667c;
-  font-size: 9px;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-
-.sarfati-stats-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.sarfati-stats-table tbody td {
-  color: var(--navy);
-  font-size: 11px;
-  font-weight: 750;
-}
-
-.sarfati-stats-table tbody td:last-child {
-  width: 44px;
-  color: var(--burgundy);
-  font-size: 14px;
-  font-weight: 900;
-  text-align: right;
-}
-
-.sarfati-stats-table tbody td:nth-child(2) {
-  width: 48%;
-}
-
-.sarfati-stat-meter {
-  display: block;
-  width: 100%;
-  height: 8px;
-  overflow: hidden;
-  border: 0;
-  border-radius: 99px;
-  appearance: none;
-  background: #e8e1d6;
-}
-
-.sarfati-stat-meter::-webkit-progress-bar {
-  border-radius: 99px;
-  background: #e8e1d6;
-}
-
-.sarfati-stat-meter::-webkit-progress-value {
-  border-radius: 99px;
-  background: linear-gradient(90deg, #123b68, #a21e34 78%, #d6ae5f);
-}
-
-.sarfati-stat-meter::-moz-progress-bar {
-  border-radius: 99px;
-  background: linear-gradient(90deg, #123b68, #a21e34 78%, #d6ae5f);
-}
-
-.sarfati-stats-note {
-  margin: 11px 0 0;
+.sarfati-season-stats dt {
   color: #657187;
-  font-size: 10px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.sarfati-season-stats dd {
+  margin: 0;
+  color: var(--burgundy);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
 }
 
 .sarfati-description > p:not(.eyebrow) {
@@ -214,30 +162,19 @@
 
 @media (max-width: 760px) {
   .sarfati-details {
-    padding: 38px 0 56px;
+    padding: 22px 0 32px;
   }
 
   .sarfati-details-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 14px;
   }
 
   .sarfati-card-art {
-    min-height: 280px;
-  }
-
-  .sarfati-card-art img {
-    max-width: 360px;
-    max-height: 78vh;
+    width: min(100%, 190px);
   }
 
   .sarfati-panel {
-    padding: 19px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .player-details-link {
-    transition: none;
+    padding: 14px;
   }
 }

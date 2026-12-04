@@ -34,6 +34,7 @@ const teams = sourceRows.map((row) => {
     name,
     clubCell: cells[1],
     position: readNumber(cells[0], name, "position"),
+    points: readNumber(cells[2], name, "points"),
     played: readNumber(cells[3], name, "matchs joués"),
     goalsFor: readNumber(cells[8], name, "buts inscrits"),
     goalsAgainst: readNumber(cells[9], name, "buts encaissés"),
@@ -53,6 +54,7 @@ teams.forEach((team) => {
   const playedCell = document.createElement("td");
   const goalsForAverageCell = document.createElement("td");
   const goalsAgainstAverageCell = document.createElement("td");
+  const pointsAverageCell = document.createElement("td");
 
   row.classList.toggle("ranking-leading", team.position <= 3);
   row.classList.toggle("club-inter-nogent", team.isInterNogent);
@@ -63,13 +65,16 @@ teams.forEach((team) => {
   playedCell.textContent = String(team.played);
   goalsForAverageCell.className = "metric-cell";
   goalsAgainstAverageCell.className = "metric-cell";
+  pointsAverageCell.className = "metric-cell";
 
   if (team.played === 0) {
     goalsForAverageCell.textContent = "—";
     goalsAgainstAverageCell.textContent = "—";
+    pointsAverageCell.textContent = "—";
   } else {
     goalsForAverageCell.textContent = averageFormatter.format(team.goalsFor / team.played);
     goalsAgainstAverageCell.textContent = averageFormatter.format(team.goalsAgainst / team.played);
+    pointsAverageCell.textContent = averageFormatter.format(team.points / team.played);
   }
 
   row.append(
@@ -78,6 +83,7 @@ teams.forEach((team) => {
     playedCell,
     goalsForAverageCell,
     goalsAgainstAverageCell,
+    pointsAverageCell,
   );
   fragment.append(row);
 });
